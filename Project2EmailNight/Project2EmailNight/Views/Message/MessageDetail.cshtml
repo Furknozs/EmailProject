@@ -1,0 +1,129 @@
+@model Project2EmailNight.Entities.Message
+@using Microsoft.AspNetCore.Identity
+@using Project2EmailNight.Entities
+@inject UserManager<AppUser> UserManager
+@{
+    Layout = null;
+    var user = await UserManager.GetUserAsync(User);
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+	<title>Mesaj Detayı - @Model.Subject</title>
+	<link rel="icon" href="~/Template/vertical/assets/images/favicon-32x32.png" type="image/png" />
+	<link href="~/Template/vertical/assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
+	<link href="~/Template/vertical/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet" />
+	<link href="~/Template/vertical/assets/plugins/metismenu/css/metisMenu.min.css" rel="stylesheet" />
+	<link href="~/Template/vertical/assets/css/pace.min.css" rel="stylesheet" />
+	<script src="~/Template/vertical/assets/js/pace.min.js"></script>
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Roboto&display=swap" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/icons.css" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/app.css" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/dark-sidebar.css" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/dark-theme.css" />
+    <style>
+        .page-wrapper { margin-left: 0 !important; }
+        .top-header { left: 0 !important; }
+    </style>
+</head>
+
+<body>
+	<div class="wrapper">
+		<!--header-->
+		<header class="top-header">
+			<nav class="navbar navbar-expand">
+				<div class="left-topbar d-flex align-items-center">
+					<a href="/Message/Inbox" class="toggle-btn"><i class="bx bx-arrow-back"></i></a>
+				</div>
+				<div class="flex-grow-1 ms-3">
+					<h5 class="mb-0">Mesaj Detayı</h5>
+				</div>
+				<div class="right-topbar ms-auto">
+					<ul class="navbar-nav">
+						<li class="nav-item dropdown dropdown-user-profile">
+							<a class="nav-link dropdown-toggle dropdown-toggle-nocaret" href="javascript:;" data-bs-toggle="dropdown">
+								<div class="d-flex user-box align-items-center">
+									<div class="user-info">
+										<p class="user-name mb-0">@(user != null ? user.Name + " " + user.Surname : "Kullanıcı")</p>
+										<p class="designattion mb-0">Aktif</p>
+									</div>
+									<img src="@(!string.IsNullOrEmpty(user?.ImageUrl) ? user.ImageUrl : Url.Content("~/Template/vertical/assets/images/avatars/avatar-1.png"))" class="user-img" alt="user avatar">
+								</div>
+							</a>
+							<div class="dropdown-menu dropdown-menu-end">	
+								<a class="dropdown-item" href="/Profile/Index"><i class="bx bx-user"></i><span>Profil</span></a>
+								<a class="dropdown-item" href="/Message/Inbox"><i class="bx bx-envelope"></i><span>Gelen Kutusu</span></a>
+								<div class="dropdown-divider mb-0"></div>
+								<a class="dropdown-item" href="/Login/UserLogin"><i class="bx bx-power-off"></i><span>Çıkış Yap</span></a>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</nav>
+		</header>
+		<!--end header-->
+		<!--page-wrapper-->
+		<div class="page-wrapper">
+			<div class="page-content-wrapper">
+				<div class="page-content">
+                    <div class="card radius-15">
+                        <div class="card-body p-4">
+                            <div class="email-read-box">
+                                <h4>@Model.Subject</h4>
+                                @if(!string.IsNullOrEmpty(Model.CategoryName))
+                                {
+                                    <span class="badge bg-primary mb-2">@Model.CategoryName</span>
+                                }
+                                <hr>
+                                <div class="d-flex align-items-center">
+                                    <img src="~/Template/vertical/assets/images/avatars/avatar-1.png" width="42" height="42" class="rounded-circle" alt="" />
+                                    <div class="flex-grow-1 ms-3">
+                                        <p class="mb-0 fw-bold">@Model.SenderEmail</p>
+                                        <small class="text-muted">Alıcı: @Model.ReceiverEmail</small>
+                                    </div>
+                                    <p class="mb-0 text-muted">@Model.SendDate.ToString("dd MMMM yyyy, HH:mm")</p>
+                                </div>
+                                <div class="email-read-content px-md-5 py-4">
+                                    @Html.Raw(Model.MessageDetail)
+                                </div>
+                                <hr>
+                                <div class="d-flex align-items-center">
+                                    <a href="/Message/Inbox" class="btn btn-outline-primary"><i class="bx bx-arrow-back me-1"></i>Geri Dön</a>
+                                    <a href="/Message/CreateMessage" class="btn btn-primary ms-2"><i class="bx bx-reply me-1"></i>Yanıtla</a>
+                                    <button class="btn btn-danger ms-auto" onclick="deleteMessage(@Model.MessageId)"><i class="bx bx-trash me-1"></i>Sil</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- JavaScript -->
+	<script src="~/Template/vertical/assets/js/bootstrap.bundle.min.js"></script>
+	<script src="~/Template/vertical/assets/js/jquery.min.js"></script>
+	<script src="~/Template/vertical/assets/plugins/simplebar/js/simplebar.min.js"></script>
+	<script src="~/Template/vertical/assets/plugins/metismenu/js/metisMenu.min.js"></script>
+	<script src="~/Template/vertical/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
+	<script src="~/Template/vertical/assets/js/app.js"></script>
+	<script>
+		function deleteMessage(messageId) {
+			if (confirm('Bu mesajı silmek istediğinize emin misiniz?')) {
+				fetch('/Message/DeleteMessage?id=' + messageId, { method: 'POST' })
+					.then(response => response.json())
+					.then(data => {
+						if (data.success) {
+							window.location.href = '/Message/Inbox';
+						}
+					});
+			}
+		}
+	</script>
+</body>
+</html>

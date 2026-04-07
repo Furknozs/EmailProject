@@ -1,0 +1,363 @@
+@model Project2EmailNight.Dtos.UserEditDto
+@using Microsoft.AspNetCore.Identity
+@using Project2EmailNight.Entities
+@inject UserManager<AppUser> UserManager
+@{
+    Layout = null;
+    var user = await UserManager.GetUserAsync(User);
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+	<title>Kullanıcı Profili</title>
+	<link rel="icon" href="~/Template/vertical/assets/images/favicon-32x32.png" type="image/png" />
+	<link href="~/Template/vertical/assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
+	<link href="~/Template/vertical/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet" />
+	<link href="~/Template/vertical/assets/plugins/metismenu/css/metisMenu.min.css" rel="stylesheet" />
+	<link href="~/Template/vertical/assets/css/pace.min.css" rel="stylesheet" />
+	<script src="~/Template/vertical/assets/js/pace.min.js"></script>
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Roboto&display=swap" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/icons.css" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/app.css" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/dark-sidebar.css" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/dark-theme.css" />
+    <style>
+        .page-wrapper { margin-left: 0 !important; }
+        .top-header { left: 0 !important; }
+        .widget-icon { width: 54px; height: 54px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 26px; }
+    </style>
+</head>
+
+<body>
+	<div class="wrapper">
+		<!--header-->
+		<header class="top-header">
+			<nav class="navbar navbar-expand">
+				<div class="left-topbar d-flex align-items-center">
+					<a href="/Message/Inbox" class="toggle-btn"><i class="bx bx-arrow-back"></i></a>
+				</div>
+				<div class="flex-grow-1 ms-3">
+					<h5 class="mb-0">Kullanıcı Profili</h5>
+				</div>
+				<div class="right-topbar ms-auto">
+					<ul class="navbar-nav">
+						<li class="nav-item dropdown dropdown-user-profile">
+							<a class="nav-link dropdown-toggle dropdown-toggle-nocaret" href="javascript:;" data-bs-toggle="dropdown">
+								<div class="d-flex user-box align-items-center">
+									<div class="user-info">
+										<p class="user-name mb-0">@(user != null ? user.Name + " " + user.Surname : "Kullanıcı")</p>
+										<p class="designattion mb-0">Aktif</p>
+									</div>
+									<img src="@(!string.IsNullOrEmpty(user?.ImageUrl) ? "/images/" + user.ImageUrl : Url.Content("~/Template/vertical/assets/images/avatars/avatar-1.png"))" class="user-img" alt="user avatar">
+								</div>
+							</a>
+							<div class="dropdown-menu dropdown-menu-end">	
+								<a class="dropdown-item" href="/Profile/Index"><i class="bx bx-user"></i><span>Profil</span></a>
+								<a class="dropdown-item" href="/Message/Inbox"><i class="bx bx-envelope"></i><span>Gelen Kutusu</span></a>
+								<div class="dropdown-divider mb-0"></div>
+								<a class="dropdown-item" href="/Login/UserLogin"><i class="bx bx-power-off"></i><span>Çıkış Yap</span></a>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</nav>
+		</header>
+		<!--end header-->
+		<!--page-wrapper-->
+		<div class="page-wrapper">
+			<div class="page-content-wrapper">
+				<div class="page-content">
+					<!--breadcrumb-->
+					<div class="page-breadcrumb d-none d-md-flex align-items-center mb-3">
+						<div class="breadcrumb-title pe-3">Kullanıcı Profili</div>
+						<div class="ps-3">
+							<nav aria-label="breadcrumb">
+								<ol class="breadcrumb mb-0 p-0">
+									<li class="breadcrumb-item"><a href="/Message/Inbox"><i class='bx bx-home-alt'></i></a></li>
+									<li class="breadcrumb-item active" aria-current="page">Profil</li>
+								</ol>
+							</nav>
+						</div>
+					</div>
+					<!--end breadcrumb-->
+
+                    <!-- Profil Kartı -->
+					<div class="user-profile-page">
+						<div class="card radius-15">
+							<div class="card-body">
+								<div class="row">
+									<div class="col-12 col-lg-7 border-right">
+										<div class="d-md-flex align-items-center">
+											<div class="mb-md-0 mb-3">
+												<img src="@(!string.IsNullOrEmpty(Model.ImageUrl) ? "/images/" + Model.ImageUrl : Url.Content("~/Template/vertical/assets/images/avatars/avatar-1.png"))" class="rounded-circle shadow" width="130" height="130" alt="" />
+											</div>
+											<div class="ms-md-4 flex-grow-1">
+												<div class="d-flex align-items-center mb-1">
+													<h4 class="mb-0">@Model.Name @Model.Surname</h4>
+												</div>
+												<p class="mb-0 text-muted">@Model.Email</p>
+                                                <p class="text-primary mt-1"><i class='bx bx-envelope'></i> E-posta Kullanıcısı</p>
+												<a href="/Message/Inbox" class="btn btn-primary btn-sm"><i class="bx bx-envelope me-1"></i>Gelen Kutusu</a>
+                                                <a href="/Message/CreateMessage" class="btn btn-outline-primary btn-sm ms-1"><i class="bx bx-send me-1"></i>Mesaj Gönder</a>
+											</div>
+										</div>
+									</div>
+									<div class="col-12 col-lg-5">
+										<table class="table table-sm table-borderless mt-md-0 mt-3">
+											<tbody>
+												<tr>
+													<th>Ad:</th>
+													<td>@Model.Name</td>
+												</tr>
+												<tr>
+													<th>Soyad:</th>
+													<td>@Model.Surname</td>
+												</tr>
+												<tr>
+													<th>E-posta:</th>
+													<td>@Model.Email</td>
+												</tr>
+												<tr>
+													<th>Durum:</th>
+													<td><span class="badge bg-success">Aktif</span></td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+								<!--end row-->
+
+                                <!-- Sekmeler -->
+								<ul class="nav nav-pills mt-3">
+									<li class="nav-item"> <a class="nav-link active" data-bs-toggle="tab" href="#AboutMe"><span class="p-tab-name">Hakkımda</span><i class='bx bx-user-circle font-24 d-sm-none'></i></a>
+									</li>
+									<li class="nav-item"> <a class="nav-link" data-bs-toggle="tab" href="#EditProfile"><span class="p-tab-name">Profili Düzenle</span><i class='bx bx-message-edit font-24 d-sm-none'></i></a>
+									</li>
+								</ul>
+
+								<div class="tab-content mt-3">
+                                    <!-- Hakkımda Sekmesi -->
+									<div class="tab-pane fade show active" id="AboutMe">
+										<div class="card shadow-none border mb-0 radius-15">
+											<div class="card-body">
+												<h5>Hakkımda</h5>
+                                                <p class="mb-0">@(ViewBag.About ?? "Henüz bir hakkımda bilgisi eklenmedi.")</p>
+											</div>
+										</div>
+									</div>
+
+                                    <!-- Profili Düzenle Sekmesi -->
+									<div class="tab-pane fade" id="EditProfile">
+										<div class="card shadow-none border mb-0 radius-15">
+											<div class="card-body">
+                                                <div asp-validation-summary="All" class="text-danger mb-3"></div>
+												<form method="post" enctype="multipart/form-data" asp-action="Index" asp-controller="Profile">
+                                                    <input type="hidden" asp-for="ImageUrl" />
+													<div class="row">
+                                                        <div class="col-md-6 mb-3">
+                                                            <label class="form-label">Ad</label>
+                                                            <input type="text" asp-for="Name" class="form-control" placeholder="Adınız" />
+                                                        </div>
+                                                        <div class="col-md-6 mb-3">
+                                                            <label class="form-label">Soyad</label>
+                                                            <input type="text" asp-for="Surname" class="form-control" placeholder="Soyadınız" />
+                                                        </div>
+                                                        <div class="col-md-6 mb-3">
+                                                            <label class="form-label">E-posta</label>
+                                                            <input type="email" asp-for="Email" class="form-control" placeholder="E-posta adresiniz" />
+                                                        </div>
+                                                        <div class="col-md-6 mb-3">
+                                                            <label class="form-label">Profil Fotoğrafı</label>
+                                                            <input type="file" asp-for="Image" class="form-control" />
+                                                        </div>
+                                                        <div class="col-md-6 mb-3">
+                                                            <label class="form-label">Yeni Şifre</label>
+                                                            <input type="password" asp-for="Password" class="form-control" placeholder="Yeni şifre (isteğe bağlı)" />
+                                                        </div>
+                                                        <div class="col-md-6 mb-3">
+                                                            <label class="form-label">Şifre Tekrar</label>
+                                                            <input type="password" asp-for="ConfirmPasword" class="form-control" placeholder="Şifreyi tekrar girin" />
+                                                        </div>
+                                                        <div class="col-12 mb-3">
+                                                            <label class="form-label">Hakkımda</label>
+                                                            <textarea asp-for="About" class="form-control" rows="4" placeholder="Kendiniz hakkında kısa bir bilgi yazın..."></textarea>
+                                                        </div>
+                                                    </div>
+													<button type="submit" class="btn btn-primary px-4"><i class="bx bx-save me-1"></i>Bilgilerimi Kaydet</button>
+												</form>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+                    <!-- 8 Widget İstatistik Kartları -->
+                    <div class="row">
+                        <!-- 1. Toplam Mesaj -->
+                        <div class="col-sm-6 col-xl-3">
+                            <a href="/Message/Inbox" class="text-decoration-none">
+                                <div class="card radius-15">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="widget-icon bg-light-primary text-primary">
+                                                <i class="bx bx-envelope"></i>
+                                            </div>
+                                            <div class="ms-3">
+                                                <h5 class="mb-0 text-dark">@ViewBag.TotalMessages</h5>
+                                                <p class="mb-0 text-muted">Toplam Mesaj</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <!-- 2. Gönderilen Mesaj -->
+                        <div class="col-sm-6 col-xl-3">
+                            <a href="/Message/SendBox" class="text-decoration-none">
+                                <div class="card radius-15">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="widget-icon bg-light-success text-success">
+                                                <i class="bx bx-send"></i>
+                                            </div>
+                                            <div class="ms-3">
+                                                <h5 class="mb-0 text-dark">@ViewBag.SentMessages</h5>
+                                                <p class="mb-0 text-muted">Gönderilen Mesaj</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <!-- 3. İş E-postaları -->
+                        <div class="col-sm-6 col-xl-3">
+                            <a href="/Message/Inbox?category=İş" class="text-decoration-none">
+                                <div class="card radius-15">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="widget-icon bg-light-warning text-warning">
+                                                <i class="bx bx-briefcase"></i>
+                                            </div>
+                                            <div class="ms-3">
+                                                <h5 class="mb-0 text-dark">@ViewBag.WorkMessages</h5>
+                                                <p class="mb-0 text-muted">İş E-postaları</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <!-- 4. Eğitim E-postaları -->
+                        <div class="col-sm-6 col-xl-3">
+                            <a href="/Message/Inbox?category=Eğitim" class="text-decoration-none">
+                                <div class="card radius-15">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="widget-icon bg-light-info text-info">
+                                                <i class="bx bxs-book"></i>
+                                            </div>
+                                            <div class="ms-3">
+                                                <h5 class="mb-0 text-dark">@ViewBag.EducationMessages</h5>
+                                                <p class="mb-0 text-muted">Eğitim E-postaları</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <!-- 5. Aile E-postaları -->
+                        <div class="col-sm-6 col-xl-3">
+                            <a href="/Message/Inbox?category=Aile" class="text-decoration-none">
+                                <div class="card radius-15">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="widget-icon bg-light-danger text-danger">
+                                                <i class="bx bx-home-heart"></i>
+                                            </div>
+                                            <div class="ms-3">
+                                                <h5 class="mb-0 text-dark">@ViewBag.FamilyMessages</h5>
+                                                <p class="mb-0 text-muted">Aile E-postaları</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <!-- 6. Yıldızlı Mesajlar -->
+                        <div class="col-sm-6 col-xl-3">
+                            <a href="/Message/StarredMessages" class="text-decoration-none">
+                                <div class="card radius-15">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="widget-icon" style="background-color: rgba(255,193,7,0.15); color: #ffc107;">
+                                                <i class="bx bxs-star"></i>
+                                            </div>
+                                            <div class="ms-3">
+                                                <h5 class="mb-0 text-dark">@ViewBag.StarredMessages</h5>
+                                                <p class="mb-0 text-muted">Yıldızlı Mesajlar</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <!-- 7. Silinen Mesajlar -->
+                        <div class="col-sm-6 col-xl-3">
+                            <a href="/Message/DeletedMessages" class="text-decoration-none">
+                                <div class="card radius-15">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="widget-icon" style="background-color: rgba(108,117,125,0.15); color: #6c757d;">
+                                                <i class="bx bx-trash"></i>
+                                            </div>
+                                            <div class="ms-3">
+                                                <h5 class="mb-0 text-dark">@ViewBag.DeletedMessages</h5>
+                                                <p class="mb-0 text-muted">Silinen Mesajlar</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                        <!-- 8. Okunmamış Mesajlar -->
+                        <div class="col-sm-6 col-xl-3">
+                            <a href="/Message/Inbox" class="text-decoration-none">
+                                <div class="card radius-15">
+                                    <div class="card-body">
+                                        <div class="d-flex align-items-center">
+                                            <div class="widget-icon bg-light-purple text-purple" style="background-color: rgba(102,16,242,0.15); color: #6610f2;">
+                                                <i class="bx bx-mail-send"></i>
+                                            </div>
+                                            <div class="ms-3">
+                                                <h5 class="mb-0 text-dark">@ViewBag.UnreadMessages</h5>
+                                                <p class="mb-0 text-muted">Okunmamış Mesajlar</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                    <!-- Widget Sonu -->
+
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- JavaScript -->
+	<script src="~/Template/vertical/assets/js/bootstrap.bundle.min.js"></script>
+	<script src="~/Template/vertical/assets/js/jquery.min.js"></script>
+	<script src="~/Template/vertical/assets/plugins/simplebar/js/simplebar.min.js"></script>
+	<script src="~/Template/vertical/assets/plugins/metismenu/js/metisMenu.min.js"></script>
+	<script src="~/Template/vertical/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
+	<script src="~/Template/vertical/assets/js/app.js"></script>
+</body>
+</html>

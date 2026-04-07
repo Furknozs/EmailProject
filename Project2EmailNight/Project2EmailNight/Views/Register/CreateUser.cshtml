@@ -1,0 +1,149 @@
+@model Project2EmailNight.Dtos.UserRegisterDto
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<!-- Required meta tags -->
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+	<title>Kayıt Ol</title>
+	<!--favicon-->
+	<link rel="icon" href="~/Template/vertical/assets/images/favicon-32x32.png" type="image/png" />
+	<!-- loader-->
+	<link href="~/Template/vertical/assets/css/pace.min.css" rel="stylesheet" />
+	<script src="~/Template/vertical/assets/js/pace.min.js"></script>
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Roboto&display=swap" />
+	<!-- Icons CSS -->
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/icons.css" />
+	<!-- App CSS -->
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/app.css" />
+</head>
+
+<body class="bg-register">
+	<!-- wrapper -->
+	<div class="wrapper">
+		<div class="section-authentication-register d-flex align-items-center justify-content-center">
+			<div class="row">
+				<div class="col-12 col-lg-10 mx-auto">
+					<div class="card radius-15 overflow-hidden">
+						<div class="row g-0">
+							<div class="col-xl-6">
+								<div class="card-body p-md-5">
+									<div class="text-center">
+										<img src="~/Template/vertical/assets/images/logo-icon.png" width="80" alt="">
+										<h3 class="mt-4 font-weight-bold">Bir Hesap Oluşturun</h3>
+									</div>
+									<div class="">
+										<div class="login-separater text-center mb-4">
+											<span>E-POSTA İLE KAYIT OLUN</span>
+											<hr>
+										</div>
+										<div class="form-body">
+											<form method="post" asp-controller="Register" asp-action="CreateUser" class="row g-3">
+												<div class="col-sm-6">
+													<label for="inputFirstName" class="form-label">Ad</label>
+													<input type="text" asp-for="Name" class="form-control" id="inputFirstName" placeholder="Adınız">
+												</div>
+												<div class="col-sm-6">
+													<label for="inputLastName" class="form-label">Soyad</label>
+													<input type="text" asp-for="Surname" class="form-control" id="inputLastName" placeholder="Soyadınız">
+												</div>
+												<div class="col-12">
+													<label for="inputEmailAddress" class="form-label">E-Posta Adresi</label>
+													<input type="email" asp-for="Email" class="form-control" id="inputEmailAddress" placeholder="ornek@kullanici.com">
+												</div>
+												<div class="col-12">
+													<label for="inputChoosePassword" class="form-label">Şifre</label>
+													<div class="input-group" id="show_hide_password">
+														<input type="password" asp-for="Password" class="form-control border-end-0" id="inputChoosePassword" placeholder="Şifrenizi Girin"> <a href="javascript:;" class="input-group-text bg-transparent"><i class="bx bx-hide"></i></a>
+													</div>
+												</div>
+												<div class="col-12">
+													<div class="form-check form-switch">
+														<input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" required>
+														<label class="form-check-label" for="flexSwitchCheckChecked">
+															Okudum Ve Onaylıyorum: 
+															<a href="javascript:;" data-toggle="modal" data-target="#termsModal">Kullanım Şartları</a>
+														</label>
+													</div>
+												</div>
+												<div class="col-12">
+													<div class="d-grid">
+														<button type="submit" class="btn btn-primary"><i class="bx bx-user me-1"></i>Kayıt Ol</button>
+													</div>
+												</div>
+											</form>
+										</div>
+									</div>
+
+								</div>
+							</div>
+							<div class="col-xl-6 bg-login-color d-flex align-items-center justify-content-center">
+								<img src="~/Template/vertical/assets/images/login-images/register-frent-img.jpg" class="img-fluid" alt="...">
+							</div>
+						</div>
+						<!--end row-->
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- end wrapper -->
+	<!-- JavaScript -->
+	<!-- jQuery first, then Popper.js, then Bootstrap JS -->
+	<script src="~/Template/vertical/assets/js/jquery.min.js"></script>
+	<script src="~/Template/vertical/assets/js/popper.min.js"></script>
+	<script src="~/Template/vertical/assets/js/bootstrap.min.js"></script>
+	<!--Password show & hide js -->
+	<script>
+		$(document).ready(function () {
+			$("#show_hide_password a").on('click', function (event) {
+				event.preventDefault();
+				if ($('#show_hide_password input').attr("type") == "text") {
+					$('#show_hide_password input').attr('type', 'password');
+					$('#show_hide_password i').addClass("bx-hide");
+					$('#show_hide_password i').removeClass("bx-show");
+				} else if ($('#show_hide_password input').attr("type") == "password") {
+					$('#show_hide_password input').attr('type', 'text');
+					$('#show_hide_password i').removeClass("bx-hide");
+					$('#show_hide_password i').addClass("bx-show");
+				}
+			});
+		});
+	</script>
+
+	<!-- Terms & Conditions Modal -->
+	<div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+		<div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h5 class="modal-title" id="termsModalLabel">Kullanım Şartları</h5>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body">
+					<h6>1. Kullanım Şartları</h6>
+					<p> Kullanıcılar sisteme kaydolarak bu şartları peşinen kabul etmiş sayılırlar.</p>
+					
+					<hr />
+					
+					<h6>2. Gizlilik Politikası</h6>
+					<p>Sizden toplanan ad, soyad ve e-posta bilgilerinin güvenliği önceliğimizdir. Bilgileriniz 3. şahıslarla paylaşılmamaktadır.</p>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="btn btn-secondary" data-dismiss="modal">Kapat</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+
+</html>

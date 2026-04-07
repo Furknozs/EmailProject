@@ -1,0 +1,191 @@
+@model List<Project2EmailNight.Entities.Message>
+@using Microsoft.AspNetCore.Identity
+@using Project2EmailNight.Entities
+@inject UserManager<AppUser> UserManager
+@{
+    Layout = null;
+    var user = await UserManager.GetUserAsync(User);
+}
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+	<title>Yıldızlı Mesajlar</title>
+	<link rel="icon" href="~/Template/vertical/assets/images/favicon-32x32.png" type="image/png" />
+	<link href="~/Template/vertical/assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
+	<link href="~/Template/vertical/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet" />
+	<link href="~/Template/vertical/assets/plugins/metismenu/css/metisMenu.min.css" rel="stylesheet" />
+	<link href="~/Template/vertical/assets/css/pace.min.css" rel="stylesheet" />
+	<script src="~/Template/vertical/assets/js/pace.min.js"></script>
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Roboto&display=swap" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/icons.css" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/app.css" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/dark-sidebar.css" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/dark-theme.css" />
+    <style>
+        .page-wrapper { margin-left: 0 !important; }
+        .top-header { left: 0 !important; }
+    </style>
+</head>
+
+<body>
+	<div class="wrapper">
+		<!--header-->
+		<header class="top-header">
+			<nav class="navbar navbar-expand">
+				<div class="left-topbar d-flex align-items-center">
+					<a href="javascript:;" class="toggle-btn"><i class="bx bx-menu"></i></a>
+				</div>
+				<div class="flex-grow-1 search-bar">
+					<div class="input-group">
+						<span class="input-group-text bg-transparent"><i class="bx bx-search"></i></span>
+						<input type="text" class="form-control" placeholder="E-posta ara..." />
+					</div>
+				</div>
+				<div class="right-topbar ms-auto">
+					<ul class="navbar-nav">
+						<li class="nav-item dropdown dropdown-user-profile">
+							<a class="nav-link dropdown-toggle dropdown-toggle-nocaret" href="javascript:;" data-bs-toggle="dropdown">
+								<div class="d-flex user-box align-items-center">
+									<div class="user-info">
+										<p class="user-name mb-0">@(user != null ? user.Name + " " + user.Surname : "Kullanıcı Adı")</p>
+										<p class="designattion mb-0">Aktif</p>
+									</div>
+									<img src="@(!string.IsNullOrEmpty(user?.ImageUrl) ? "/images/" + user.ImageUrl : Url.Content("~/Template/vertical/assets/images/avatars/avatar-1.png"))" class="user-img" alt="user avatar">
+								</div>
+							</a>
+							<div class="dropdown-menu dropdown-menu-end">	
+								<a class="dropdown-item" href="/Profile/Index"><i class="bx bx-user"></i><span>Profil</span></a>
+								<a class="dropdown-item" href="/Message/Inbox"><i class="bx bx-envelope"></i><span>Gelen Kutusu</span></a>
+								<div class="dropdown-divider mb-0"></div>	
+                                <a class="dropdown-item" href="/Login/UserLogin"><i class="bx bx-power-off"></i><span>Çıkış Yap</span></a>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</nav>
+		</header>
+		<!--end header-->
+		<!--page-wrapper-->
+		<div class="page-wrapper">
+			<div class="page-content-wrapper">
+				<div class="page-content">
+					<!--start email wrapper-->
+				<div class="email-wrapper">
+					<div class="email-sidebar">
+						<div class="email-sidebar-header d-grid"> <a href="/Message/CreateMessage" class="btn btn-primary compose-mail-btn"><i class='bx bx-plus me-2'></i> Oluştur</a>
+						</div>
+						<div class="email-sidebar-content">
+							<div class="email-navigation">
+								<div class="list-group list-group-flush"> 
+                                    <a href="/Message/Inbox" class="list-group-item d-flex align-items-center"><i class='bx bxs-inbox me-3 font-20'></i><span>Gelen Kutusu</span></a>
+									<a href="/Message/StarredMessages" class="list-group-item active d-flex align-items-center"><i class='bx bxs-star me-3 font-20'></i><span>Yıldızlılar</span></a>
+									<a href="/Message/SendBox" class="list-group-item d-flex align-items-center"><i class='bx bxs-send me-3 font-20'></i><span>Gidenler</span></a>
+									<a href="/Message/DeletedMessages" class="list-group-item d-flex align-items-center"><i class='bx bx-trash me-3 font-20'></i><span>Silinmişler</span></a>
+                                    
+                                    <div class="list-group-item mt-3"><span style="color:#888; font-weight:600; text-transform:uppercase; font-size:12px;">Kategoriler</span></div> 
+                                    <a href="/Message/Inbox?category=İş" class="list-group-item d-flex align-items-center"><i class='bx bx-briefcase me-3 font-20'></i><span>İş E-postaları</span></a>
+									<a href="/Message/Inbox?category=Eğitim" class="list-group-item d-flex align-items-center"><i class='bx bxs-book me-3 font-20'></i><span>Eğitim E-postaları</span></a>
+                                    <a href="/Message/Inbox?category=Aile" class="list-group-item d-flex align-items-center"><i class='bx bx-home-heart me-3 font-20'></i><span>Aile E-postaları</span></a>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="email-header d-xl-flex align-items-center">
+						<div class="d-flex align-items-center">
+							<div class="email-toggle-btn"><i class='bx bx-menu'></i></div>
+						</div>
+						<div class="flex-grow-1 mx-xl-2 my-2 my-xl-0">
+							<h6 class="mb-0"><i class="bx bxs-star me-2 text-warning"></i>Yıldızlı Mesajlar</h6>
+						</div>
+					</div>
+					<div class="email-content">
+						<div class="">
+							<div class="email-list">
+                                @if(Model != null && Model.Count > 0)
+                                {
+                                    @foreach(var item in Model)
+                                    {
+                                        <div class="d-md-flex align-items-center email-message px-3 py-1">
+                                            <div class="d-flex align-items-center email-actions">
+                                                <i class='bx bxs-star text-warning font-20 mx-2 email-star' style="cursor:pointer;" onclick="toggleStar(@item.MessageId, this); event.stopPropagation();"></i>
+                                                <a href="/Message/MessageDetail/@item.MessageId" class="text-decoration-none text-dark">
+                                                    <p class="mb-0"><b>@item.SenderEmail</b></p>
+                                                </a>
+                                            </div>
+                                            <a href="/Message/MessageDetail/@item.MessageId" class="flex-grow-1 mx-3 text-decoration-none text-dark">
+                                                <p class="mb-0">@item.Subject</p>
+                                            </a>
+                                            @if(!string.IsNullOrEmpty(item.CategoryName))
+                                            {
+                                                <span class="badge bg-info me-2">@item.CategoryName</span>
+                                            }
+                                            <div class="ms-auto d-flex align-items-center">
+                                                <p class="mb-0 email-time me-2">@item.SendDate.ToString("dd MMM, HH:mm")</p>
+                                                <i class='bx bx-trash font-20 text-danger' style="cursor:pointer;" onclick="deleteMessage(@item.MessageId); event.stopPropagation();" title="Sil"></i>
+                                            </div>
+                                        </div>
+                                    }
+                                }
+                                else
+                                {
+                                    <div class="text-center py-5">
+                                        <i class='bx bxs-star' style="font-size:48px; color:#ffc107;"></i>
+                                        <p class="text-muted mt-3">Henüz yıldızlanmış bir mesajınız bulunmamaktadır.</p>
+                                    </div>
+                                }
+							</div>
+						</div>
+					</div>
+					<!--start email overlay-->
+					<div class="overlay email-toggle-btn-mobile"></div>
+					<!--end email overlay-->
+				</div>
+				<!--end email wrapper-->
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- JavaScript -->
+	<script src="~/Template/vertical/assets/js/bootstrap.bundle.min.js"></script>
+	<script src="~/Template/vertical/assets/js/jquery.min.js"></script>
+	<script src="~/Template/vertical/assets/plugins/simplebar/js/simplebar.min.js"></script>
+	<script src="~/Template/vertical/assets/plugins/metismenu/js/metisMenu.min.js"></script>
+	<script src="~/Template/vertical/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
+	<script>
+		new PerfectScrollbar('.email-navigation');
+		new PerfectScrollbar('.email-list');
+	</script>
+	<script src="~/Template/vertical/assets/js/app.js"></script>
+	<script>
+		function toggleStar(messageId, element) {
+			fetch('/Message/ToggleStar?id=' + messageId, { method: 'POST' })
+				.then(response => response.json())
+				.then(data => {
+					if (data.success) {
+						if (!data.isStarred) {
+							// Yıldız kaldırıldı, satırı kaldır
+							element.closest('.email-message').remove();
+						}
+					}
+				});
+		}
+
+		function deleteMessage(messageId) {
+			if (confirm('Bu mesajı silmek istediğinize emin misiniz?')) {
+				fetch('/Message/DeleteMessage?id=' + messageId, { method: 'POST' })
+					.then(response => response.json())
+					.then(data => {
+						if (data.success) {
+							location.reload();
+						}
+					});
+			}
+		}
+	</script>
+</body>
+</html>

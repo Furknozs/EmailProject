@@ -1,0 +1,84 @@
+@model Project2EmailNight.Dtos.ConfirmMailDto
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<!-- Required meta tags -->
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+	<title>E-posta Doğrulama</title>
+	<!--favicon-->
+	<link rel="icon" href="~/Template/vertical/assets/images/favicon-32x32.png" type="image/png" />
+	<!-- loader-->
+	<link href="~/Template/vertical/assets/css/pace.min.css" rel="stylesheet" />
+	<script src="~/Template/vertical/assets/js/pace.min.js"></script>
+	<!-- Bootstrap CSS -->
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Roboto&display=swap" />
+	<!-- Icons CSS -->
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/icons.css" />
+	<!-- App CSS -->
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/app.css" />
+</head>
+
+<body>
+	<!-- wrapper -->
+	<div class="wrapper">
+		<div class="authentication-reset-password d-flex align-items-center justify-content-center">
+			<div class="row">
+				<div class="col-12 col-lg-10 mx-auto">
+					<div class="card radius-15">
+						<div class="row g-0">
+							<div class="col-lg-5">
+								<div class="card-body p-md-5">
+									<div class="text-left">
+										<img src="~/Template/vertical/assets/images/logo-img.png" width="180" alt="">
+									</div>
+									<h4 class="mt-5 font-weight-bold">E-posta Doğrulama</h4>
+									<p class="text-muted">Lütfen email adresinize gönderilen 6 haneli doğrulama kodunu giriniz.</p>
+                                    
+                                    <form method="post" asp-controller="Register" asp-action="ConfirmMail">
+                                        <div class="mb-3 mt-5">
+                                            <label class="form-label">E-posta Adresi</label>
+                                            <input type="email" asp-for="Mail" class="form-control" value="@ViewBag.v" readonly />
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Onay Kodu</label>
+                                            <input type="text" asp-for="ConfirmCode" class="form-control" placeholder="6 Haneli Kod" required />
+                                        </div>
+
+										<!-- Hata Mesajı Alanı -->
+										<div class="text-danger mb-3">
+											@Html.ValidationSummary(true, "", new { @class = "text-danger" })
+										</div>
+
+                                        <div class="d-grid gap-2">
+                                          <button type="submit" class="btn btn-primary">Doğrula</button>
+                                          <a href="/Register/CreateUser" class="btn btn-light"><i class='bx bx-arrow-back mr-1'></i>Kayıt Sayfasına Dön</a>
+                                        </div>
+                                    </form>
+								</div>
+							</div>
+							<div class="col-lg-7">
+								<img src="~/Template/vertical/assets/images/login-images/forgot-password-frent-img.jpg" class="card-img login-img h-100" alt="...">
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- end wrapper -->
+
+	<!-- JavaScript -->
+	<script src="~/Template/vertical/assets/js/jquery.min.js"></script>
+	<script src="~/Template/vertical/assets/js/popper.min.js"></script>
+	<script src="~/Template/vertical/assets/js/bootstrap.min.js"></script>
+</body>
+
+</html>

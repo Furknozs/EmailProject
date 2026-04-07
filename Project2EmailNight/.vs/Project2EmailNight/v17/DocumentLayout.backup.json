@@ -1,0 +1,245 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|c:\\users\\furkan\\desktop\\c#\\proje2.0\\project2emailnight\\project2emailnight\\views\\register\\createuser.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|solutionrelative:project2emailnight\\views\\register\\createuser.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|c:\\users\\furkan\\desktop\\c#\\proje2.0\\project2emailnight\\project2emailnight\\views\\login\\userlogin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|solutionrelative:project2emailnight\\views\\login\\userlogin.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|c:\\users\\furkan\\desktop\\c#\\proje2.0\\project2emailnight\\project2emailnight\\views\\message\\inbox.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|solutionrelative:project2emailnight\\views\\message\\inbox.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|c:\\users\\furkan\\desktop\\c#\\proje2.0\\project2emailnight\\project2emailnight\\controllers\\messagecontroller1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|solutionrelative:project2emailnight\\controllers\\messagecontroller1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|c:\\users\\furkan\\desktop\\c#\\proje2.0\\project2emailnight\\project2emailnight\\controllers\\emailcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|solutionrelative:project2emailnight\\controllers\\emailcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|c:\\users\\furkan\\desktop\\c#\\proje2.0\\project2emailnight\\project2emailnight\\views\\profile\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|solutionrelative:project2emailnight\\views\\profile\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|c:\\users\\furkan\\desktop\\c#\\proje2.0\\project2emailnight\\project2emailnight\\controllers\\profilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|solutionrelative:project2emailnight\\controllers\\profilecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|c:\\users\\furkan\\desktop\\c#\\proje2.0\\project2emailnight\\project2emailnight\\views\\message\\deletedmessages.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|solutionrelative:project2emailnight\\views\\message\\deletedmessages.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|c:\\users\\furkan\\desktop\\c#\\proje2.0\\project2emailnight\\project2emailnight\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|solutionrelative:project2emailnight\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|c:\\users\\furkan\\desktop\\c#\\proje2.0\\project2emailnight\\project2emailnight\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|solutionrelative:project2emailnight\\controllers\\logincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|c:\\users\\furkan\\desktop\\c#\\proje2.0\\project2emailnight\\project2emailnight\\controllers\\registercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|solutionrelative:project2emailnight\\controllers\\registercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|c:\\users\\furkan\\desktop\\c#\\proje2.0\\project2emailnight\\project2emailnight\\dtos\\mailrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|solutionrelative:project2emailnight\\dtos\\mailrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|c:\\users\\furkan\\desktop\\c#\\proje2.0\\project2emailnight\\project2emailnight\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{3A314074-DC80-4983-BA07-B3DDAB6B90F7}|Project2EmailNight\\Project2EmailNight.csproj|solutionrelative:project2emailnight\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 12,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "DeletedMessages.cshtml",
+              "DocumentMoniker": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Views\\Message\\DeletedMessages.cshtml",
+              "RelativeDocumentMoniker": "Project2EmailNight\\Views\\Message\\DeletedMessages.cshtml",
+              "ToolTip": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Views\\Message\\DeletedMessages.cshtml",
+              "RelativeToolTip": "Project2EmailNight\\Views\\Message\\DeletedMessages.cshtml",
+              "ViewState": "AgIAAJ8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-06T11:04:01.799Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "EmailController.cs",
+              "DocumentMoniker": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Controllers\\EmailController.cs",
+              "RelativeDocumentMoniker": "Project2EmailNight\\Controllers\\EmailController.cs",
+              "ToolTip": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Controllers\\EmailController.cs",
+              "RelativeToolTip": "Project2EmailNight\\Controllers\\EmailController.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAowAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-06T11:02:15.29Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Project2EmailNight\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Project2EmailNight\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-06T11:02:13.124Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "LoginController.cs",
+              "DocumentMoniker": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Controllers\\LoginController.cs",
+              "RelativeDocumentMoniker": "Project2EmailNight\\Controllers\\LoginController.cs",
+              "ToolTip": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Controllers\\LoginController.cs",
+              "RelativeToolTip": "Project2EmailNight\\Controllers\\LoginController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-06T11:02:12.378Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MessageController1.cs",
+              "DocumentMoniker": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Controllers\\MessageController1.cs",
+              "RelativeDocumentMoniker": "Project2EmailNight\\Controllers\\MessageController1.cs",
+              "ToolTip": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Controllers\\MessageController1.cs",
+              "RelativeToolTip": "Project2EmailNight\\Controllers\\MessageController1.cs",
+              "ViewState": "AgIAAIwAAAAAAAAAAAAswJ4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-06T10:58:08.281Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "RegisterController.cs",
+              "DocumentMoniker": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Controllers\\RegisterController.cs",
+              "RelativeDocumentMoniker": "Project2EmailNight\\Controllers\\RegisterController.cs",
+              "ToolTip": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Controllers\\RegisterController.cs",
+              "RelativeToolTip": "Project2EmailNight\\Controllers\\RegisterController.cs",
+              "ViewState": "AgIAAE0AAAAAAAAAAAAwwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-06T10:58:00.507Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "MailRequestDto.cs",
+              "DocumentMoniker": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Dtos\\MailRequestDto.cs",
+              "RelativeDocumentMoniker": "Project2EmailNight\\Dtos\\MailRequestDto.cs",
+              "ToolTip": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Dtos\\MailRequestDto.cs",
+              "RelativeToolTip": "Project2EmailNight\\Dtos\\MailRequestDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-06T10:57:53.623Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Program.cs",
+              "RelativeDocumentMoniker": "Project2EmailNight\\Program.cs",
+              "ToolTip": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Program.cs",
+              "RelativeToolTip": "Project2EmailNight\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-06T10:55:57.482Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "ProfileController.cs",
+              "DocumentMoniker": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Controllers\\ProfileController.cs",
+              "RelativeDocumentMoniker": "Project2EmailNight\\Controllers\\ProfileController.cs",
+              "ToolTip": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Controllers\\ProfileController.cs",
+              "RelativeToolTip": "Project2EmailNight\\Controllers\\ProfileController.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAowCMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-06T10:52:10.287Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Views\\Profile\\Index.cshtml",
+              "RelativeDocumentMoniker": "Project2EmailNight\\Views\\Profile\\Index.cshtml",
+              "ToolTip": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Views\\Profile\\Index.cshtml",
+              "RelativeToolTip": "Project2EmailNight\\Views\\Profile\\Index.cshtml",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAACUAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-06T10:50:19.051Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Inbox.cshtml",
+              "DocumentMoniker": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Views\\Message\\Inbox.cshtml",
+              "RelativeDocumentMoniker": "Project2EmailNight\\Views\\Message\\Inbox.cshtml",
+              "ToolTip": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Views\\Message\\Inbox.cshtml",
+              "RelativeToolTip": "Project2EmailNight\\Views\\Message\\Inbox.cshtml",
+              "ViewState": "AgIAAJ4AAAAAAAAAAAAcwKsAAAAwAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-01T13:45:30.685Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "CreateUser.cshtml",
+              "DocumentMoniker": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Views\\Register\\CreateUser.cshtml",
+              "RelativeDocumentMoniker": "Project2EmailNight\\Views\\Register\\CreateUser.cshtml",
+              "ToolTip": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Views\\Register\\CreateUser.cshtml",
+              "RelativeToolTip": "Project2EmailNight\\Views\\Register\\CreateUser.cshtml",
+              "ViewState": "AgIAACYAAAAAAAAAAAAewDMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-01T12:03:49.849Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "UserLogin.cshtml",
+              "DocumentMoniker": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Views\\Login\\UserLogin.cshtml",
+              "RelativeDocumentMoniker": "Project2EmailNight\\Views\\Login\\UserLogin.cshtml",
+              "ToolTip": "C:\\Users\\furkan\\Desktop\\C#\\Proje2.0\\Project2EmailNight\\Project2EmailNight\\Views\\Login\\UserLogin.cshtml",
+              "RelativeToolTip": "Project2EmailNight\\Views\\Login\\UserLogin.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAPAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-04-01T11:54:31.547Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+@model Project2EmailNight.Entities.Message
+@using Microsoft.AspNetCore.Identity
+@using Project2EmailNight.Entities
+@inject UserManager<AppUser> UserManager
+@{
+    Layout = null;
+    var user = await UserManager.GetUserAsync(User);
+}
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+	<title>Yeni Mesaj Oluştur</title>
+	<link rel="icon" href="~/Template/vertical/assets/images/favicon-32x32.png" type="image/png" />
+	<link href="~/Template/vertical/assets/plugins/simplebar/css/simplebar.css" rel="stylesheet" />
+	<link href="~/Template/vertical/assets/plugins/perfect-scrollbar/css/perfect-scrollbar.css" rel="stylesheet" />
+	<link href="~/Template/vertical/assets/plugins/metismenu/css/metisMenu.min.css" rel="stylesheet" />
+	<link href="~/Template/vertical/assets/css/pace.min.css" rel="stylesheet" />
+	<script src="~/Template/vertical/assets/js/pace.min.js"></script>
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/bootstrap.min.css" />
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Roboto&display=swap" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/icons.css" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/app.css" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/dark-sidebar.css" />
+	<link rel="stylesheet" href="~/Template/vertical/assets/css/dark-theme.css" />
+    <!-- Summernote Text Editor CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-bs5.min.css" rel="stylesheet">
+    <style>
+        .page-wrapper { margin-left: 0 !important; }
+        .top-header { left: 0 !important; }
+    </style>
+</head>
+
+<body>
+	<div class="wrapper">
+		<!--header-->
+		<header class="top-header">
+			<nav class="navbar navbar-expand">
+				<div class="left-topbar d-flex align-items-center">
+					<a href="/Message/Inbox" class="toggle-btn"><i class="bx bx-arrow-back"></i></a>
+				</div>
+				<div class="flex-grow-1 ms-3">
+					<h5 class="mb-0">Yeni Mesaj Oluştur</h5>
+				</div>
+				<div class="right-topbar ms-auto">
+					<ul class="navbar-nav">
+						<li class="nav-item dropdown dropdown-user-profile">
+							<a class="nav-link dropdown-toggle dropdown-toggle-nocaret" href="javascript:;" data-bs-toggle="dropdown">
+								<div class="d-flex user-box align-items-center">
+									<div class="user-info">
+										<p class="user-name mb-0">@(user != null ? user.Name + " " + user.Surname : "Kullanıcı")</p>
+										<p class="designattion mb-0">Aktif</p>
+									</div>
+									<img src="@(!string.IsNullOrEmpty(user?.ImageUrl) ? user.ImageUrl : Url.Content("~/Template/vertical/assets/images/avatars/avatar-1.png"))" class="user-img" alt="user avatar">
+								</div>
+							</a>
+							<div class="dropdown-menu dropdown-menu-end">	
+								<a class="dropdown-item" href="/Profile/Index"><i class="bx bx-user"></i><span>Profil</span></a>
+								<a class="dropdown-item" href="/Message/Inbox"><i class="bx bx-envelope"></i><span>Gelen Kutusu</span></a>
+								<div class="dropdown-divider mb-0"></div>
+								<a class="dropdown-item" href="/Login/UserLogin"><i class="bx bx-power-off"></i><span>Çıkış Yap</span></a>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</nav>
+		</header>
+		<!--end header-->
+		<!--page-wrapper-->
+		<div class="page-wrapper">
+			<div class="page-content-wrapper">
+				<div class="page-content">
+					<div class="card radius-15">
+						<div class="card-body p-4">
+							<form method="post" asp-action="CreateMessage" asp-controller="Message">
+                                <div class="mb-3">
+                                    <label class="form-label">Gönderen</label>
+                                    <input type="text" class="form-control" value="@ViewBag.SenderEmail" readonly />
+                                </div>
+								<div class="mb-3">
+									<label class="form-label">Alıcı E-posta</label>
+									<input type="email" asp-for="ReceiverEmail" class="form-control" placeholder="alici@ornek.com" required />
+								</div>
+								<div class="mb-3">
+									<label class="form-label">Konu</label>
+									<input type="text" asp-for="Subject" class="form-control" placeholder="E-posta konusu" required />
+								</div>
+                                <div class="mb-3">
+									<label class="form-label">Kategori</label>
+                                    <select asp-for="CategoryName" class="form-select">
+                                        <option value="">-- Kategori Seçin (İsteğe Bağlı) --</option>
+                                        <option value="İş">İş</option>
+                                        <option value="Eğitim">Eğitim</option>
+                                        <option value="Aile">Aile</option>
+                                    </select>
+								</div>
+								<div class="mb-3">
+									<label class="form-label">Mesaj İçeriği</label>
+									<textarea asp-for="MessageDetail" id="summernote"></textarea>
+								</div>
+								<div class="d-flex align-items-center">
+									<button type="submit" class="btn btn-primary px-4"><i class="bx bx-send me-2"></i>Gönder</button>
+									<a href="/Message/Inbox" class="btn btn-outline-secondary ms-2"><i class="bx bx-x me-1"></i>İptal</a>
+								</div>
+							</form>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- JavaScript -->
+	<script src="~/Template/vertical/assets/js/bootstrap.bundle.min.js"></script>
+	<script src="~/Template/vertical/assets/js/jquery.min.js"></script>
+	<script src="~/Template/vertical/assets/plugins/simplebar/js/simplebar.min.js"></script>
+	<script src="~/Template/vertical/assets/plugins/metismenu/js/metisMenu.min.js"></script>
+	<script src="~/Template/vertical/assets/plugins/perfect-scrollbar/js/perfect-scrollbar.js"></script>
+    <!-- Summernote Text Editor JS -->
+    <script src="https://cdn.jsdelivr.net/npm/summernote@0.8.20/dist/summernote-bs5.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            $('#summernote').summernote({
+                height: 300,
+                placeholder: 'Mesajınızı buraya yazın...',
+                lang: 'tr-TR',
+                toolbar: [
+                    ['style', ['style']],
+                    ['font', ['bold', 'underline', 'italic', 'clear']],
+                    ['fontname', ['fontname']],
+                    ['fontsize', ['fontsize']],
+                    ['color', ['color']],
+                    ['para', ['ul', 'ol', 'paragraph']],
+                    ['table', ['table']],
+                    ['insert', ['link', 'picture']],
+                    ['view', ['fullscreen', 'codeview', 'help']]
+                ]
+            });
+        });
+    </script>
+	<script src="~/Template/vertical/assets/js/app.js"></script>
+</body>
+</html>
