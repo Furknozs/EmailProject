@@ -36,5 +36,6 @@ Bu proje ile ASP.NET Core Identity yapısını kullanarak kullanıcı yönetimi 
 
 <img width="1902" height="904" alt="10" src="https://github.com/user-attachments/assets/5120943d-a055-4804-9efb-6e6ac04dab24" />
 
+<img width="1659" height="729" alt="7" src="https://github.com/user-attachments/assets/e5582564-2153-48b2-8f14-a61425b3cef8" />
 
 
